@@ -4,6 +4,8 @@ Select text on any page → **right-click → Text Polish → Proofread / Reform
 (or use the floating toolbar over a selection). A panel shows the suggestion (editable); **Replace ✓** (⌘/Ctrl+Enter)
 swaps the selected text in place; **Copy** when the text isn't editable.
 
+![Text Polish demo: proofread and make professional, then replace](docs/demo.gif)
+
 Runs entirely **on the user's device** with Chrome's built-in Gemini Nano (Prompt API). Free, private, no account, no API key,
 no server. Nothing is installed outside Chrome; Chrome downloads its own model once (a few GB).
 
@@ -53,7 +55,7 @@ Real model: Chrome ≥137 refuses `--load-extension`, and Chromium has no Gemini
 Last run on an M4 Mac: 7/7 correct, 0.6–2 s per request after a ~15 s first-call model load.
 
 ## Publish
-`npm run zip` → `text-polish.zip`; `npm run store-assets` regenerates icons, screenshots and promo tiles into `store/`.
+`npm run zip` → `text-polish.zip`; `npm run store-assets` regenerates icons, screenshots and promo tiles into `store/`; `npm run demo-gif` re-records `docs/demo.gif`.
 `store/LISTING.md` has the complete listing copy, permission justifications and data-disclosure answers; `PRIVACY.md` is the privacy policy
 (published via GitHub Pages from `docs/`). Permissions: `contextMenus`, `storage`, `offscreen`, `clipboardWrite`, `scripting` + http/https host
 access (content script; also used once on install to activate already-open tabs so users never need to reload).

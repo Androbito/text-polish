@@ -122,6 +122,7 @@ declare global {
     if (!sel || !sel.text.trim()) sel = capture();
     if (!sel) return showPanel(renderMessage("No text selected."));
     const job = ++currentJob;
+    panelAnchor = sel.rect;
     const state: State = { action, sel, result: null };
     showPanel(renderLoading(state));
     chrome.runtime.sendMessage(
@@ -143,15 +144,20 @@ declare global {
     positionPanel();
   }
 
+  let panelAnchor: DOMRect | null = null; // selection rect the open panel belongs to (not the live capture)
   function positionPanel(): void {
-    const r = captured?.rect ?? null;
+    const r = panelAnchor;
     const pw = Math.min(520, window.innerWidth - 24);
     panel.style.width = `${pw}px`;
     const left = Math.max(12, Math.min(r ? r.left : window.innerWidth / 2 - pw / 2, window.innerWidth - pw - 12));
     let top = r ? r.bottom + 10 : 80;
     const ph = panel.offsetHeight || 260;
-    if (top + ph > window.innerHeight - 12) top = Math.max(12, (r ? r.top : window.innerHeight / 2) - ph - 10);
-    if (top + ph > window.innerHeight - 12) top = Math.max(12, window.innerHeight - ph - 12);
+    const fitsBelow = top + ph <= window.innerHeight - 12;
+    if (!fitsBelow) {
+      const above = r ? r.top - ph - 10 : -1;
+      // Prefer above the selection; otherwise clamp to the bottom edge so the panel stays fully on screen.
+      top = above >= 12 ? above : Math.max(12, window.innerHeight - ph - 12);
+    }
     panel.style.left = `${left}px`;
     panel.style.top = `${top}px`;
   }

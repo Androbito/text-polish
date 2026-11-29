@@ -15,7 +15,8 @@
     "test": "npm run typecheck && npm run test:unit && npm run test:e2e",
     "playwright:install": "playwright install chromium",
     "zip": "npm run build && cd dist && zip -r ../text-polish.zip . -x '*.map'",
-    "store-assets": "npm run build:e2e && node scripts/store-assets.mjs"
+    "store-assets": "npm run build:e2e && node scripts/store-assets.mjs",
+    "demo-gif": "npm run build:e2e && node scripts/demo-gif.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.52.0",
