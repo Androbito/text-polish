@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Text Polish",
+  "version": "1.0.0",
+  "description": "Select text, then proofread, reformulate, make professional, shorten or elaborate it with an LLM. Validate to replace the selection in place.",
+  "permissions": ["contextMenus", "storage", "activeTab", "scripting", "clipboardWrite"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Text Polish settings"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

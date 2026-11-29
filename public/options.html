@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Text Polish — Settings</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 640px; margin: 32px auto; padding: 0 20px; color: #1f2328; }
+    @media (prefers-color-scheme: dark) { body { color: #e6edf3; background: #0d1117; } input, select, button { background: #161b22; color: inherit; border-color: #3d444d !important; } fieldset { border-color: #3d444d !important; } .card { border-color: #3d444d !important; } }
+    h1 { font-size: 20px; display: flex; align-items: center; gap: 8px; }
+    fieldset, .card { border: 1px solid #d0d7de; border-radius: 10px; padding: 14px 16px; margin: 0 0 16px; }
+    legend { font-weight: 600; padding: 0 6px; }
+    label { display: block; margin: 10px 0 4px; font-weight: 500; }
+    select, input[type=number] { width: 100%; padding: 7px 9px; border: 1px solid #d0d7de; border-radius: 6px; font: inherit; box-sizing: border-box; }
+    .hint { font-size: 12px; opacity: .7; margin-top: 4px; }
+    button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid #d0d7de; background: #f6f8fa; cursor: pointer; color: #1f2328; }
+    button.primary { background: #1f883d; color: #fff; border-color: #1f883d; font-weight: 600; }
+    button[disabled] { opacity: .6; cursor: default; }
+    .actions { display: flex; gap: 10px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+    .status-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #8c959f; display: inline-block; }
+    .dot.ok { background: #1a7f37; } .dot.warn { background: #bf8700; } .dot.err { background: #cf222e; }
+    .ok { color: #1a7f37; } .err { color: #cf222e; } .warn { color: #9a6700; }
+    progress { width: 100%; height: 10px; margin-top: 8px; }
+    .hidden { display: none; }
+    code { background: rgba(127,127,127,.15); padding: 1px 5px; border-radius: 4px; }
+    .check { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-weight: 500; }
+    .check input { width: auto; }
+    #message { margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>✎ Text Polish — Settings</h1>
+  <p>Select text on any page → right-click → <b>Text Polish</b>, or use the floating toolbar. Options: Proofread, Reformulate, Professional, Shorten, Elaborate. Everything runs <b>on your device</b> with Chrome's built-in AI — free, private, no account.</p>
+
+  <div class="card" id="aiCard">
+    <div class="status-line">
+      <span class="dot" id="dot"></span>
+      <strong id="statusTitle">Checking on-device AI…</strong>
+    </div>
+    <div id="message" class="hint"></div>
+    <progress id="progress" max="1" value="0" class="hidden"></progress>
+    <div class="actions">
+      <button id="enable" class="primary hidden" type="button">Enable on-device AI</button>
+      <button id="recheck" type="button">Re-check</button>
+      <button id="try" type="button" class="hidden">Run a quick test</button>
+      <span id="tryResult" class="hint"></span>
+    </div>
+  </div>
+
+  <fieldset>
+    <legend>Behaviour</legend>
+    <label for="language">Output language</label>
+    <select id="language">
+      <option value="auto">Same as the selected text (auto)</option>
+      <option>English</option><option>French</option><option>Spanish</option><option>German</option>
+      <option>Italian</option><option>Portuguese</option><option>Dutch</option><option>Japanese</option>
+    </select>
+    <div class="hint">Gemini Nano writes best in English, Spanish and Japanese; other languages work but may be less polished.</div>
+    <label class="check"><input id="showToolbar" type="checkbox" /> Show floating toolbar when text is selected</label>
+    <label for="temperature">Creativity (temperature, 0–2)</label>
+    <input id="temperature" type="number" min="0" max="2" step="0.1" />
+    <div class="hint">0.2–0.5 keeps rewrites faithful; higher gives more varied reformulations.</div>
+  </fieldset>
+
+  <div class="actions">
+    <button id="save" class="primary" type="button">Save</button>
+    <span id="saveStatus" role="status" class="hint"></span>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

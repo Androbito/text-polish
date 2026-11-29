@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Text Polish E2E page</title>
+<style>body{font-family:sans-serif;padding:40px;max-width:720px} textarea,input,[contenteditable]{width:100%;font-size:15px;box-sizing:border-box} [contenteditable]{border:1px solid #999;padding:10px;min-height:40px}</style>
+</head>
+<body>
+  <h2>Editor</h2>
+  <textarea id="ta" rows="4">hey john, i hope ur doing good. i wanted to ask if u recieved the documents i sended yesterday becuase i didnt get any anwser from u.</textarea>
+  <p><input id="inp" type="text" value="dont forget the tst tomorow"></p>
+  <div id="ce" contenteditable>yo boss im gonna be late, <b>traffic</b> is crazy. will catch up tomorow.</div>
+  <p id="static">This paragraph is static text that cannot be edited.</p>
+  <script>
+    // Record input events so tests can assert framework-compatible notifications fired.
+    window.__events = [];
+    for (const id of ["ta", "inp", "ce"]) {
+      document.getElementById(id).addEventListener("input", (e) => window.__events.push({ id, type: e.inputType }));
+    }
+  </script>
+</body>
+</html>

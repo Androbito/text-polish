@@ -1,0 +1,33 @@
+{
+  "name": "text-polish-extension",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome MV3 extension: proofread / reformulate / professional / shorten / elaborate selected text with Chrome's built-in on-device AI (Gemini Nano) and replace it in place.",
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "build:e2e": "node esbuild.config.mjs --e2e",
+    "watch": "node esbuild.config.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:e2e": "npm run build:e2e && playwright test --project=chromium-fake",
+    "test:e2e:real": "npm run build && playwright test --project=chrome-real",
+    "test": "npm run typecheck && npm run test:unit && npm run test:e2e",
+    "playwright:install": "playwright install chromium",
+    "zip": "npm run build && cd dist && zip -r ../text-polish.zip . -x '*.map'",
+    "store-assets": "npm run build:e2e && node scripts/store-assets.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/chrome": "^0.0.315",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Androbito/text-polish.git"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Text Polish",
+  "version": "2.1.0",
+  "description": "Select text \u2192 Proofread, Reformulate, Professional, Shorten or Elaborate with Chrome's built-in on-device AI (Gemini Nano). Free, private, no account. Validate to replace the selection in place.",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "offscreen",
+    "clipboardWrite",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Text Polish settings",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "minimum_chrome_version": "138",
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "homepage_url": "https://github.com/Androbito/text-polish"
+}

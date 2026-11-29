@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Text Polish — Settings</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 640px; margin: 32px auto; padding: 0 20px; color: #1f2328; }
+    @media (prefers-color-scheme: dark) { body { color: #e6edf3; background: #0d1117; } input, select { background: #161b22; color: inherit; border-color: #3d444d !important; } fieldset { border-color: #3d444d !important; } }
+    h1 { font-size: 20px; display: flex; align-items: center; gap: 8px; }
+    fieldset { border: 1px solid #d0d7de; border-radius: 10px; padding: 14px 16px; margin: 0 0 16px; }
+    legend { font-weight: 600; padding: 0 6px; }
+    label { display: block; margin: 10px 0 4px; font-weight: 500; }
+    input[type=text], input[type=password], input[type=url], input[type=number], select { width: 100%; padding: 7px 9px; border: 1px solid #d0d7de; border-radius: 6px; font: inherit; }
+    .row { display: flex; gap: 10px; align-items: flex-end; }
+    .row > * { flex: 1; }
+    .row button { flex: 0 0 auto; }
+    .hint { font-size: 12px; opacity: .7; margin-top: 4px; }
+    button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid #d0d7de; background: #f6f8fa; cursor: pointer; color: #1f2328; }
+    button.primary { background: #1f883d; color: #fff; border-color: #1f883d; font-weight: 600; }
+    .actions { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+    #status { font-size: 13px; }
+    .ok { color: #1a7f37; } .err { color: #cf222e; }
+    .hidden { display: none; }
+    code { background: rgba(127,127,127,.15); padding: 1px 5px; border-radius: 4px; }
+    .check { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-weight: 500; }
+    .check input { width: auto; }
+  </style>
+</head>
+<body>
+  <h1>✎ Text Polish — Settings</h1>
+  <p>Select text on any page → right-click → <b>Text Polish</b>, or use the floating toolbar. Options: Proofread, Reformulate, Professional, Shorten, Elaborate.</p>
+
+  <fieldset>
+    <legend>Provider</legend>
+    <label for="provider">Backend</label>
+    <select id="provider">
+      <option value="ollama">Ollama (local, free, private)</option>
+      <option value="openai">OpenAI-compatible API (OpenAI, OpenRouter, Groq, Mistral…)</option>
+    </select>
+
+    <div id="ollamaFields">
+      <label for="ollamaUrl">Ollama URL</label>
+      <input id="ollamaUrl" type="url" placeholder="http://localhost:11434" />
+      <div class="row">
+        <div>
+          <label for="ollamaModel">Model</label>
+          <input id="ollamaModel" type="text" list="ollamaModels" placeholder="e.g. llama3.1, qwen2.5, mistral" />
+          <datalist id="ollamaModels"></datalist>
+        </div>
+        <button id="refreshModels" type="button">List installed models</button>
+      </div>
+      <div class="hint">If you get a CORS/403 error, start Ollama with <code>OLLAMA_ORIGINS=chrome-extension://*</code> (recent versions allow extensions by default).</div>
+    </div>
+
+    <div id="openaiFields" class="hidden">
+      <label for="openaiUrl">Base URL</label>
+      <input id="openaiUrl" type="url" placeholder="https://api.openai.com/v1" />
+      <div class="hint">OpenRouter: <code>https://openrouter.ai/api/v1</code> · Groq: <code>https://api.groq.com/openai/v1</code> · Mistral: <code>https://api.mistral.ai/v1</code></div>
+      <label for="openaiModel">Model</label>
+      <input id="openaiModel" type="text" placeholder="gpt-4o-mini" />
+      <label for="openaiKey">API key</label>
+      <input id="openaiKey" type="password" autocomplete="off" placeholder="sk-…" />
+      <div class="hint">Stored in Chrome's synced extension storage, only sent to the base URL above.</div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Behaviour</legend>
+    <label for="language">Output language</label>
+    <select id="language">
+      <option value="auto">Same as the selected text (auto)</option>
+      <option>English</option><option>French</option><option>Spanish</option><option>German</option>
+      <option>Italian</option><option>Portuguese</option><option>Dutch</option><option>Arabic</option>
+    </select>
+    <label class="check"><input id="showToolbar" type="checkbox" /> Show floating toolbar when text is selected</label>
+    <label for="temperature">Creativity (temperature)</label>
+    <input id="temperature" type="number" min="0" max="1.5" step="0.1" />
+    <div class="hint">0.2–0.4 for proofreading accuracy; higher for more varied reformulations.</div>
+  </fieldset>
+
+  <div class="actions">
+    <button id="save" class="primary" type="button">Save</button>
+    <button id="test" type="button">Test connection</button>
+    <span id="status"></span>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
